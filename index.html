@@ -590,29 +590,34 @@
   .chint{font-size:13px;color:var(--muted);margin:12px 0 0}
   .chint button{font:inherit;color:var(--accent);background:none;border:0;padding:0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
   .creset{margin-top:14px;font:inherit;font-size:13px;color:var(--muted);background:none;border:0;padding:0;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
-  /* нижняя строка шага */
-  .dfoot{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:10px 16px calc(12px + env(safe-area-inset-bottom))}
-  .df-in{max-width:1180px;margin:0 auto;display:flex;align-items:center;gap:12px;min-height:44px}
-  .df-back{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:14px;font-weight:700;color:var(--accent);background:none;border:0;padding:8px 4px;cursor:pointer;white-space:nowrap}
-  body.scr-home .df-back{display:none}
-  body.scr-home .dfoot:has(#dorder:empty){display:none}
-  #dorder{flex:1;min-width:0}
-  .dfoot .dord{background:none;border:0;padding:0;margin:0;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px}
-  .dfoot .dord-h{grid-column:1;font-size:11.5px;font-weight:700;color:var(--muted)}
-  .dfoot .dord-now{grid-column:1;font-size:16px;font-weight:800;margin:1px 0 0;line-height:1.25}
-  .dfoot .dord-next,.dfoot .dord-note,.dfoot .dord-bar{display:none}
-  .dfoot .dord-dots{grid-column:2;grid-row:1/3;margin:0;gap:3px;flex-wrap:nowrap}
-  .dfoot .ost{width:10px;height:10px;border-radius:3px;font-size:0;border-width:1.5px;opacity:1;background:transparent;color:var(--line)}
-  .dfoot .ost.done{background:var(--line);border-color:var(--line)}
-  .dfoot .ost.cur{background:var(--dark-team);border-color:var(--dark-team);box-shadow:none}
-  .dfoot .ost.cur.L{background:#c9a227;border-color:#c9a227}
-  body:not(.scr-home) .dfoot .dord-h,body:not(.scr-home) .dfoot .dord-dots{display:none}
-  body:not(.scr-home) .dfoot .dord-now{font-size:13px;font-weight:600;color:var(--muted);text-align:right}
-  @media (max-width:420px){ .dfoot .dord-now{font-size:14.5px} .dfoot .ost{width:8px;height:8px} }
-  #backBtn{bottom:calc(var(--foot-h) + 12px)}
-  .sheet{bottom:var(--foot-h);padding-bottom:0}
-  body.has-sheet #backBtn{bottom:calc(var(--sheet-h,64px) + 12px)}
-  body.has-sheet main{padding-bottom:110px}
+  /* шаг драфта — компактная карточка на экране драфта */
+  #sec-draft .dord{background:var(--chip);border:0;border-radius:12px;padding:9px 12px;margin:0 0 10px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;column-gap:12px}
+  #sec-draft .dord-h{grid-column:1;font-size:11.5px;font-weight:700;color:var(--muted)}
+  #sec-draft .dord-now{grid-column:1;font-size:15.5px;font-weight:800;margin:1px 0 0;line-height:1.25}
+  #sec-draft .dord-next,#sec-draft .dord-note,#sec-draft .dord-bar{display:none}
+  #sec-draft .dord-dots{grid-column:2;grid-row:1/3;margin:0;gap:3px;flex-wrap:nowrap}
+  #sec-draft .ost{width:10px;height:10px;border-radius:3px;font-size:0;border-width:1.5px;opacity:1;background:transparent;color:var(--line)}
+  #sec-draft .ost.done{background:var(--line);border-color:var(--line)}
+  #sec-draft .ost.cur{background:var(--dark-team);border-color:var(--dark-team);box-shadow:none}
+  #sec-draft .ost.cur.L{background:#c9a227;border-color:#c9a227}
+  @media (max-width:420px){ #sec-draft .ost{width:8px;height:8px} }
+  /* нижняя навигация */
+  .bnav{position:fixed;left:0;right:0;bottom:0;z-index:30;display:flex;justify-content:center;gap:4px;background:color-mix(in srgb,var(--card) 94%,transparent);
+    -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-top:1px solid var(--line);padding:5px 8px calc(5px + env(safe-area-inset-bottom))}
+  .bnav button{flex:1 1 0;max-width:200px;min-width:0;font:inherit;border:0;background:none;color:var(--muted);border-radius:12px;padding:5px 4px 4px;cursor:pointer;
+    display:flex;flex-direction:column;align-items:center;gap:1px;-webkit-tap-highlight-color:transparent;position:relative}
+  .bnav button svg{width:23px;height:23px;margin-bottom:1px}
+  .bnav button span{font-size:11.5px;font-weight:700}
+  .bnav button small{font-size:10.5px;font-weight:600;line-height:1.1;color:var(--muted);white-space:nowrap;min-height:1.1em}
+  .bnav button[aria-current="page"]{color:var(--accent)}
+  .bnav button[aria-current="page"] small{color:var(--accent)}
+  .bnav button:disabled{opacity:.4;cursor:default}
+  .bnav .bn-badge{position:absolute;top:2px;left:calc(50% + 7px);min-width:17px;height:17px;border-radius:9px;background:var(--lio);color:#fff;font-size:10.5px;font-weight:800;display:flex;align-items:center;justify-content:center;padding:0 4px}
+  .bnav .bn-badge:empty{display:none}
+  /* строка «назад» в верхней панели */
+  .cbar{flex-wrap:wrap;row-gap:4px}
+  .crumb{flex:1 0 100%;order:3;justify-content:flex-start;margin:0;padding:2px 0 0;font-size:14.5px;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+  #backBtn,#sheet{display:none !important}
   /* плитки правил */
   .tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:8px}
   .tile{font:inherit;text-align:left;border:0;border-radius:14px;background:var(--chip);color:var(--ink);padding:12px;min-height:84px;cursor:pointer;display:flex;flex-direction:column;gap:4px}
@@ -686,13 +691,13 @@
   <div class="cbar">
     <div class="gs" id="gs"><div class="gs-in"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input type="search" id="gq" placeholder="Герой, карта, статус, термин…" autocomplete="off" aria-label="Поиск по всему справочнику"><button type="button" class="gs-x" id="gqX" aria-label="Очистить" hidden>×</button></div>
       <div class="gs-drop" id="gsDrop" role="listbox" hidden></div></div>
-    <button type="button" class="cbtn" id="hubBtn" aria-label="Правила и разделы" title="Правила и разделы" aria-pressed="false"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/></svg></button>
+    <button type="button" class="crumb" id="crumb" hidden>‹ Назад</button>
   </div>
-  <button type="button" class="crumb" id="crumb" hidden>‹ Все разделы</button>
 
 <details class="sec" id="sec-draft" open>
   <summary><h2>Драфт</h2><span class="hint" id="draftHint"></span></summary>
   <div class="dset" id="dset"></div>
+  <div id="dorder"></div>
   <div id="draftbar" class="dpanel"></div>
   <div id="dcomp"></div>
 </details>
@@ -1127,7 +1132,7 @@
   </div>
 </details>
 </main>
-<div class="dfoot" id="dfoot"><div class="df-in"><button type="button" class="df-back" id="toHome">‹ К драфту</button><div id="dorder"></div></div></div>
+<nav class="bnav" id="dfoot" aria-label="Навигация"><button type="button" data-nav="home"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="7.5" height="16" rx="2.2"/><rect x="13.5" y="4" width="7.5" height="16" rx="2.2"/></svg><span>Драфт</span><small id="bnStep"></small></button><button type="button" data-nav="hub"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3z"/><path d="M9 9h6M9 13h6"/></svg><span>Разделы</span><small></small></button><button type="button" data-nav="team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.2"/><path d="M3 20c.6-3.4 3-5.5 6-5.5s5.4 2.1 6 5.5"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.6c2.4.2 4 1.9 4.5 4.6"/></svg><i class="bn-badge" id="bnTeam"></i><span>Команда</span><small>способности</small></button></nav>
 <div id="heroSheet" class="hs-wrap" hidden>
   <div class="hs-back" data-hclose></div>
   <div class="hs" role="dialog" aria-modal="true" aria-labelledby="hsName">
@@ -1820,7 +1825,7 @@ document.getElementById("draftbar").addEventListener("click",e=>{
   const ad=e.target.closest("[data-add]"); if(ad){ pkOpen(ad.dataset.add); return; }
   if(e.target.id==="draftReset"){ e.preventDefault(); Object.keys(DRAFT).forEach(k=>delete DRAFT[k]); saveDraft(); render(); renderDraftBar(); renderPick(); renderSheet(); return; }
   const x=e.target.closest("[data-clear]"); if(x){ setDraft(x.dataset.clear, DRAFT[x.dataset.clear]); return; }
-  const g=e.target.closest(".dslot[data-go]"); if(g) goHero(g.dataset.go);
+  const g=e.target.closest(".dslot[data-go]"); if(g) openHero(g.dataset.go,null,sideList(g.dataset.go));
 });
 document.getElementById("draftbar").addEventListener("keydown",e=>{
   if((e.key==="Enter"||e.key===" ")&&e.target.matches(".dslot[data-go]")){ e.preventDefault(); goHero(e.target.dataset.go); }
@@ -1979,7 +1984,7 @@ renderSheet();
   const esc2=t=>t.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/[’']/g,"[’']");
   const itRe=new RegExp(`(?<![A-Za-z])(${inames.map(esc2).join("|")})(?![A-Za-z])`,"g");
   const itByLow=Object.fromEntries(ITEMS.map(i=>[i.n.toLowerCase().replace(/’/g,"'"),i.n]));
-  const SKIP="a,button,summary,h1,h2,h3,h4,input,select,option,textarea,script,style,.lnk,#sec-ref,.it-h,#picker,.dset,#dorder,.hint,label,.er-l,.dota-l,.hs-head,.hs-tabs,.hs-foot,#sec-more,#sec-hub,#dcomp,.cbar,.dfoot";
+  const SKIP="a,button,summary,h1,h2,h3,h4,input,select,option,textarea,script,style,.lnk,#sec-ref,.it-h,#picker,.dset,#dorder,.hint,label,.er-l,.dota-l,.hs-head,.hs-tabs,.hs-foot,#sec-more,#sec-hub,#dcomp,.cbar,.bnav";
   const BLOCK="p,li,td,dd,.cp-why,.it-e,.it-t,.er,.faq-a,.desc-row td,.dota,.rl-formula,.rl-note,.rl-warn,.hs-dota";
   const seen=new WeakMap();
   function linkify(root){
@@ -2029,8 +2034,7 @@ renderSheet();
   sh.addEventListener("transitionend",setSh); addEventListener("resize",setSh); setSh();
   const upd=()=>{ back.hidden=!STACK.length; };
   function remember(el){
-    STACK.push({el, top:el.getBoundingClientRect().top, y:scrollY, scr:window.curScreen&&curScreen(), hero:window.heroState&&heroState()});
-    try{ history.pushState({onwardBack:STACK.length},""); }catch(e){ useHist=false; }
+    if(window.navMark) navMark();
     upd();
   }
   function restore(){
@@ -2103,17 +2107,73 @@ function showScreen(id,keep){
   const changed=sid!==CUR_SCR; CUR_SCR=sid;
   document.querySelectorAll("details.sec").forEach(d=>{ d.classList.toggle("on",d.id===sid); d.open=true; });
   document.body.classList.toggle("scr-home",sid===SCR_HOME);
-  document.getElementById("hubBtn").setAttribute("aria-pressed",sid===SCR_HUB);
-  document.getElementById("crumb").hidden=(sid===SCR_HOME||sid===SCR_HUB);
   try{ localStorage.setItem("onward-scr",sid); }catch(e){}
   if(!keep&&changed) scrollTo({top:0,behavior:"instant"});
+  updNav(); navSync();
 }
 document.querySelectorAll("details.sec").forEach(d=>{ d.open=true; d.addEventListener("toggle",()=>{ if(!d.open) d.open=true; }); });
 document.addEventListener("click",e=>{ const a=e.target.closest("a.gosec"); if(!a) return; const t=document.querySelector(a.getAttribute("href")); if(t) showScreen(t.id,true); },true);
 document.body.classList.add("app");
-document.getElementById("hubBtn").addEventListener("click",()=>{ closeHero(); showScreen(CUR_SCR===SCR_HUB?SCR_HOME:SCR_HUB); });
-document.getElementById("crumb").addEventListener("click",()=>{ closeHero(); showScreen(SCR_HUB); });
-document.getElementById("toHome").addEventListener("click",()=>{ closeHero(); showScreen(SCR_HOME); });
+
+// ===== Навигация: история браузера (кнопка/жест «назад» в Safari) =====
+const SCR_T={"sec-draft":"Драфт","sec-hub":"Разделы"};
+function scrTitle(id){ if(SCR_T[id]) return SCR_T[id]; const h=document.querySelector("#"+id+" > summary h2"); return h?h.textContent.trim():""; }
+function sideList(n){ const k=DRAFT[n]; if(k!=="my"&&k!=="enemy") return null; return [...document.querySelectorAll(`#draftbar .dgroup.${k} .dslot[data-go]`)].map(x=>x.dataset.go); }
+function snap(){ const hs=heroState(); return {o:1,scr:CUR_SCR,hero:hs?{n:hs.n,t:hs.t,l:HS.list}:null,y:Math.round(scrollY)}; }
+const snapLbl=s=>s.hero&&BYNAME[s.hero.n]?BYNAME[s.hero.n].ru:scrTitle(s.scr);
+let NAV_PEND=false, NAV_APPLY=false, NAV_READY=false;
+function curSt(){ const s=history.state; return s&&s.o?s:{d:0}; }
+function navSync(){ if(!NAV_READY||NAV_PEND||NAV_APPLY) return; const st=curSt();
+  try{ history.replaceState(Object.assign(snap(),{d:st.d||0,from:st.from,hp:st.hp}),""); }catch(e){} updCrumb(); }
+// вызывается перед переходом: запоминает текущее место и после перехода добавляет новую запись в историю
+function navMark(){ if(!NAV_READY||NAV_PEND) return; const st=curSt();
+  const old=Object.assign(snap(),{d:st.d||0,from:st.from,hp:st.hp});
+  try{ history.replaceState(old,""); }catch(e){}
+  NAV_PEND=true;
+  setTimeout(()=>{ NAV_PEND=false; const nw=snap();
+    const same=nw.scr===old.scr&&(nw.hero?nw.hero.n:"")===(old.hero?old.hero.n:"")&&Math.abs(nw.y-old.y)<8;
+    if(same){ navSync(); return; }
+    try{ history.pushState(Object.assign(nw,{d:old.d+1,from:snapLbl(old),hp:!old.hero&&!!nw.hero}),""); }catch(e){}
+    updCrumb(); },60);
+}
+function updCrumb(){ const c=document.getElementById("crumb"), st=curSt();
+  c.hidden=!(st.d>0); c.textContent="‹ "+(st.from||"Назад"); }
+document.getElementById("crumb").addEventListener("click",()=>history.back());
+addEventListener("popstate",e=>{ const s=e.state; if(!s||!s.o) return;
+  NAV_APPLY=true;
+  try{ showScreen(s.scr,true); if(s.hero) openHero(s.hero.n,s.hero.t,s.hero.l); else closeHero(); } finally{ NAV_APPLY=false; }
+  requestAnimationFrame(()=>scrollTo({top:s.y||0,behavior:"instant"})); updCrumb(); updNav(); });
+// переходы, которые запоминаются в истории
+document.addEventListener("click",e=>{
+  if(e.target.closest("#heroes tbody.hero > tr, #draftbar .dslot[data-go], .tile, .bnav button, .gs-r, #dcomp .cp-hero")) navMark();
+},true);
+
+// ===== Нижняя панель =====
+function updNav(){
+  const f=document.getElementById("dfoot"); if(!f||!NAV_READY) return;
+  const teamOpen=!!(HS.n&&!document.getElementById("heroSheet").hidden&&HS.list&&DRAFT[HS.list[0]]==="my");
+  const my=sideList(Object.keys(DRAFT).find(n=>DRAFT[n]==="my")||"")||[];
+  f.querySelectorAll("button").forEach(b=>{ const k=b.dataset.nav;
+    const on=k==="team"?teamOpen:!teamOpen&&(k==="home"?CUR_SCR===SCR_HOME:CUR_SCR!==SCR_HOME);
+    if(on) b.setAttribute("aria-current","page"); else b.removeAttribute("aria-current"); });
+  const tb=f.querySelector('[data-nav="team"]'); tb.disabled=!my.length;
+  document.getElementById("bnTeam").textContent=my.length||"";
+  const t=(document.querySelector("#dorder .dord-h")||{}).textContent||"";
+  const m=t.match(/Шаг (\d+) из (\d+)/);
+  document.getElementById("bnStep").textContent=m?`шаг ${m[1]}/${m[2]}`:(/завершён/.test(t)?"готово":"");
+}
+document.getElementById("dfoot").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b||b.disabled) return;
+  const k=b.dataset.nav;
+  if(k==="team"){ const my=sideList(Object.keys(DRAFT).find(n=>DRAFT[n]==="my")||"")||[];
+    if(!my.length) return;
+    if(HS.n&&HS.list&&DRAFT[HS.list[0]]==="my"){ closeHeroUI(); return; }
+    openHero(HS.list&&HS.list.includes(HS.n)?HS.n:my[0],null,my.length>1?my:null); if(my.length===1) HS.list=null; return; }
+  closeHero();
+  if(k==="home"){ if(CUR_SCR===SCR_HOME) scrollTo({top:0,behavior:"smooth"}); else showScreen(SCR_HOME); }
+  if(k==="hub"){ if(CUR_SCR===SCR_HUB) scrollTo({top:0,behavior:"smooth"}); else showScreen(SCR_HUB); }
+});
+new MutationObserver(()=>updNav()).observe(document.getElementById("dorder"),{childList:true,subtree:true,characterData:true});
 // открыть элемент на его экране: раскрыть родительские блоки, прокрутить, подсветить
 function goTo(el){
   if(!el) return; closeHero();
@@ -2127,14 +2187,14 @@ document.getElementById("tiles").addEventListener("click",e=>{
   const t=e.target.closest(".tile"); if(!t) return;
   if(t.dataset.sub) goTo(document.getElementById(t.dataset.sub)); else showScreen(t.dataset.scr);
 });
-(()=>{ let s=null; try{ s=localStorage.getItem("onward-scr"); }catch(e){} showScreen(s&&document.getElementById(s)?s:SCR_HOME,true); })();
+(()=>{ const st=history.state; let s=null; try{ s=localStorage.getItem("onward-scr"); }catch(e){}
+  if(st&&st.o&&document.getElementById(st.scr)) s=st.scr;
+  showScreen(s&&document.getElementById(s)?s:SCR_HOME,true); })();
 document.getElementById("fCp").addEventListener("change",()=>{ showScreen(CUR_SCR,true); renderComp(); if(heroState()) hsRender(); });
 document.getElementById("fDota").addEventListener("change",()=>{ if(heroState()) hsRender(); });
-// высота нижней строки шага — для отступов
-(()=>{ const f=document.getElementById("dfoot");
-  const set=()=>document.documentElement.style.setProperty("--foot-h",(getComputedStyle(f).display==="none"?0:f.offsetHeight)+"px");
-  try{ new ResizeObserver(set).observe(f); }catch(e){} new MutationObserver(set).observe(document.body,{attributes:true,attributeFilter:["class"]}); addEventListener("resize",set); set(); })();
-
+// высота нижней панели — для отступов
+(()=>{ const f=document.getElementById("dfoot"); const set=()=>document.documentElement.style.setProperty("--foot-h",f.offsetHeight+"px");
+  try{ new ResizeObserver(set).observe(f); }catch(e){} addEventListener("resize",set); set(); })();
 // ===== Драфт: что взять и состав =====
 const COMP=[["урон",["Крушитель","Стрелок"]],["танк",["Защитник"]],["контроль и лечение",["Мистик"]],["пушер",["Штурмовик","Маг"]]];
 function renderComp(){
@@ -2216,7 +2276,7 @@ document.getElementById("dcomp").addEventListener("click",e=>{
       :`<div class="gs-none">Ничего не найдено. Попробуйте часть слова — например, «заморо» или «импульс».</div>`;
     drop.hidden=false;
   }
-  function pick(i){ const x=RES[i]; if(!x) return; drop.hidden=true; inp.value=""; clr.hidden=true; inp.blur(); x.act(); }
+  function pick(i){ const x=RES[i]; if(!x) return; navMark(); drop.hidden=true; inp.value=""; clr.hidden=true; inp.blur(); x.act(); }
   inp.addEventListener("input",run);
   inp.addEventListener("focus",()=>{ if(inp.value.trim().length>=2) run(); });
   inp.addEventListener("keydown",e=>{
@@ -2242,10 +2302,10 @@ document.getElementById("dcomp").addEventListener("click",e=>{
 
 
 // ===== Карточка героя (шторка снизу) =====
-const HS={n:null,t:"abil"};
+const HS={n:null,t:"abil",list:null};
 const hsWrap=document.getElementById("heroSheet"), hsPanel=hsWrap.querySelector(".hs");
 function heroState(){ return HS.n&&!hsWrap.hidden?{n:HS.n,t:HS.t}:null; }
-function hsOrder(){ const rows=[...document.querySelectorAll("#heroes tbody.hero")].map(b=>b.dataset.h);
+function hsOrder(){ if(HS.list&&HS.list.includes(HS.n)) return HS.list; const rows=[...document.querySelectorAll("#heroes tbody.hero")].map(b=>b.dataset.h);
   return rows.includes(HS.n)?rows:H.map(h=>h.name).sort((a,b)=>coll.compare(a,b)); }
 function hsErr(n){ const out=[]; const a=ABIL[n];
   if(ERR.abil[n]) out.push([a?a.p[0]+" · свойство":"Свойство",ERR.abil[n]]);
@@ -2282,43 +2342,54 @@ function hsRender(keepScroll){
   const bp=document.getElementById("hsPrev"), bn=document.getElementById("hsNext");
   bp.disabled=!pv; bp.textContent=pv?"‹ "+pv:"‹"; bp.dataset.n=pv||"";
   bn.disabled=!nx; bn.textContent=nx?nx+" ›":"›"; bn.dataset.n=nx||"";
+  const side=HS.list?DRAFT[HS.list[0]]:null;
+  document.getElementById("hsHint").textContent=HS.list?`${side==="enemy"?"Команда противника":"Наша команда"} · ${i+1} из ${ord.length}`:HS_HINT;
+  updNav(); navSync();
 }
-function openHero(n,t){
+function openHero(n,t,list){
   if(!BYNAME[n]) return;
-  HS.n=n; HS.t=t||"abil";
+  HS.n=n; HS.t=t||"abil"; HS.list=list&&list.length>1?list:null;
   const was=!hsWrap.hidden; hsWrap.hidden=false; document.body.classList.add("hs-open");
   hsPanel.style.transform=""; hsRender();
   if(!was){ const x=hsWrap.querySelector(".hs-x"); if(x&&matchMedia("(pointer:fine)").matches) x.focus({preventScroll:true}); }
 }
-function closeHero(){ if(hsWrap.hidden) return; hsWrap.hidden=true; document.body.classList.remove("hs-open"); HS.n=null; }
+function closeHero(){ if(hsWrap.hidden) return; hsWrap.hidden=true; document.body.classList.remove("hs-open"); HS.n=null; HS.list=null; updNav(); }
+const HS_HINT=matchMedia("(pointer:fine)").matches?"Esc — закрыть · ← → — соседний герой":"Свайп вниз — закрыть · ← → — соседний герой";
+// закрыть по кнопке/свайпу: если карточку открыли переходом — вернуться назад по истории
+function closeHeroUI(){ const st=history.state; if(st&&st.o&&st.hp&&st.hero){ history.back(); return; } closeHero(); navSync(); }
 hsWrap.addEventListener("click",e=>{
-  if(e.target.closest("[data-hclose]")){ closeHero(); return; }
+  if(e.target.closest("[data-hclose]")){ closeHeroUI(); return; }
   const tb=e.target.closest(".hs-tab"); if(tb){ HS.t=tb.dataset.t; hsRender(); return; }
   const ds=e.target.closest(".ds-btn"); if(ds){ setDraft(ds.dataset.h,ds.dataset.ds); hsRender(true); return; }
-  const nv=e.target.closest(".hs-nav"); if(nv&&nv.dataset.n){ openHero(nv.dataset.n,HS.t); return; }
+  const nv=e.target.closest(".hs-nav"); if(nv&&nv.dataset.n){ openHero(nv.dataset.n,HS.t,HS.list); return; }
   const g=e.target.closest(".cp-hero"); if(g){ openHero(g.dataset.go); }
 });
 document.addEventListener("keydown",e=>{
   if(hsWrap.hidden) return;
-  if(e.key==="Escape"){ e.stopImmediatePropagation(); closeHero(); return; }
+  if(e.key==="Escape"){ e.stopImmediatePropagation(); closeHeroUI(); return; }
   if(e.target.matches&&e.target.matches("input,select,textarea")) return;
   if(e.key==="ArrowLeft"||e.key==="ArrowRight"){ e.stopImmediatePropagation(); e.preventDefault();
-    const b=document.getElementById(e.key==="ArrowLeft"?"hsPrev":"hsNext"); if(b.dataset.n) openHero(b.dataset.n,HS.t); }
+    const b=document.getElementById(e.key==="ArrowLeft"?"hsPrev":"hsNext"); if(b.dataset.n) openHero(b.dataset.n,HS.t,HS.list); }
 },true);
 (()=>{ // свайп вниз по шапке — закрыть; влево/вправо по содержимому — соседний герой
   const top=document.getElementById("hsTop"), body=document.getElementById("hsBody");
   let y0=null, dy=0;
   top.addEventListener("touchstart",e=>{ if(e.target.closest("button")) return; y0=e.touches[0].clientY; dy=0; hsPanel.classList.add("drag"); },{passive:true});
   top.addEventListener("touchmove",e=>{ if(y0===null) return; dy=Math.max(0,e.touches[0].clientY-y0); hsPanel.style.transform=`translateY(${dy}px)`; },{passive:true});
-  const end=()=>{ if(y0===null) return; hsPanel.classList.remove("drag"); hsPanel.style.transform=""; if(dy>90) closeHero(); y0=null; };
+  const end=()=>{ if(y0===null) return; hsPanel.classList.remove("drag"); hsPanel.style.transform=""; if(dy>90) closeHeroUI(); y0=null; };
   top.addEventListener("touchend",end); top.addEventListener("touchcancel",end);
   let x1=null,y1=null;
   body.addEventListener("touchstart",e=>{ x1=e.touches[0].clientX; y1=e.touches[0].clientY; },{passive:true});
   body.addEventListener("touchend",e=>{ if(x1===null) return; const t=e.changedTouches[0], dx=t.clientX-x1, ddy=t.clientY-y1; x1=null;
-    if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(ddy)){ const b=document.getElementById(dx<0?"hsNext":"hsPrev"); if(b.dataset.n) openHero(b.dataset.n,HS.t); } });
-  if(matchMedia("(pointer:fine)").matches) document.getElementById("hsHint").textContent="Esc — закрыть · ← → — соседний герой";
+    if(Math.abs(dx)>70&&Math.abs(dx)>2*Math.abs(ddy)){ const b=document.getElementById(dx<0?"hsNext":"hsPrev"); if(b.dataset.n) openHero(b.dataset.n,HS.t,HS.list); } });
+
 })();
 renderComp();
+// старая плавающая панель способностей заменена кнопкой «Команда» внизу
+renderSheet=function(){ const s=document.getElementById("sheet"); s.hidden=true; document.body.classList.remove("has-sheet"); };
+renderSheet();
+const _rdb2=renderDraftBar; renderDraftBar=function(){ _rdb2(); updNav(); };
+NAV_READY=true; updNav(); navSync();
 
 </script>
 </body>
